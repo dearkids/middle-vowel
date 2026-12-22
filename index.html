@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6fed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Middle Vowel: free word games for kids aged 4 to 6. Learn 3, 4 and 5 letter words by their middle vowel.">
+<link rel="canonical" href="https://dearkids.github.io/middle-vowel/">
+<title>Middle Vowel · Dear Kids</title>
+<style>
+@font-face{font-family:"Baloo 2";font-weight:500 700;src:url(fonts/baloo-2-600.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:800;src:url(fonts/baloo-2-800.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#eef4ff;--card:#fff;--ink:#1f2d3a;--muted:#5d6b79;--line:#d5e0f5;--pri:#2f6fed;--ok:#14875b;--bad:#ef4f5f;--vow:#d6204e;--r:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2",system-ui,sans-serif}
+body{overscroll-behavior-y:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,a{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button{padding:0}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+section{flex:1;display:flex;flex-direction:column;min-height:0}
+.hidden{display:none!important}
+.v{color:var(--vow)}
+
+.topnav{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex:none}
+.sp{flex:1}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 12px;border:2px solid var(--line);border-radius:24px;background:var(--card);font-size:16px;text-decoration:none;white-space:nowrap}
+.ibtn .em{font-size:24px;line-height:1}
+.ibtn.ico{padding:0;width:50px}
+.ibtn.dk{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,#ff6b6b,#ffb347,#ffe066,#6ee08a,#5fb4ff,#a08cff) border-box;font-weight:700}
+.ibtn:active{transform:scale(.95)}
+@media (max-width:340px){.ibtn.dk .tx{display:none}.ibtn.dk{width:50px;padding:0}}
+
+/* home */
+.lead{text-align:center;font-size:clamp(34px,7vh,54px);font-weight:800;line-height:1.05;letter-spacing:2px}
+h1{font-size:27px;font-weight:800;text-align:center;margin:0;line-height:1.1}
+.sub{text-align:center;color:var(--muted);font-size:15px;margin:2px 0 10px;line-height:1.2}
+.grid{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-height:560px;grid-auto-rows:1fr;min-height:0}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--line);border-radius:22px;background:var(--tint);min-height:0;padding:4px;line-height:1.15}
+.card:active{transform:scale(.97)}
+.card .em{font-size:clamp(28px,5.6vh,46px);line-height:1.15}
+.card .tx{font-size:19px;font-weight:800}
+.card .sm{font-size:13.5px;color:var(--muted);font-weight:600}
+.card.wide{grid-column:1/-1;flex-direction:row;gap:14px}
+.card.wide .col{display:flex;flex-direction:column;text-align:left}
+.card .stars{position:absolute;top:3px;right:8px;font-size:12px}
+.t1{--tint:#ffeedd}.t2{--tint:#ffe3ea}.t3{--tint:#ebe6ff}.t4{--tint:#dff6e8}.t5{--tint:#fff4cf}.t6{--tint:#dcf1fb}.t7{--tint:#f6e3fa}
+
+/* set up */
+#s-setup{justify-content:space-evenly}
+.box{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:6px 10px 10px}
+.lab{font-size:14px;color:var(--muted);font-weight:700;margin:0 0 4px}
+.row{display:grid;gap:7px;grid-template-columns:repeat(var(--c,3),1fr)}
+.row button{min-height:46px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-size:16px;font-weight:800;line-height:1.1;padding:2px 0}
+.row button small{display:block;font-size:13px;font-weight:700;opacity:.85}
+.row button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.row button[aria-pressed=true] .v{color:#ffe066}
+.note{font-size:14px;color:var(--muted);text-align:center;margin:6px 0 0;min-height:20px;line-height:1.2}
+.big{display:block;width:100%;min-height:56px;border-radius:28px;background:var(--ok);color:#fff;font-size:23px;font-weight:800;box-shadow:0 4px 0 #0d6342;margin:0 0 4px}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 #0d6342}
+.big.alt{background:var(--card);color:var(--pri);box-shadow:0 4px 0 var(--line)}
+.big.pri{background:var(--pri);box-shadow:0 4px 0 #1d4cae}
+
+/* word card, shared by learn and games */
+.wc{background:var(--card);border:2px solid var(--line);border-radius:var(--r);text-align:center;padding:6px 8px 10px;flex:none}
+.ask{font-size:18px;font-weight:800;line-height:1.2;min-height:22px}
+.ask small{display:block;font-weight:700;font-size:14px;color:var(--muted)}
+.picrow{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 8px}
+.pic{font-size:clamp(50px,11vh,96px);line-height:1.15}
+.say{width:52px;height:52px;border-radius:50%;background:var(--pri);color:#fff;font-size:26px;flex:none;line-height:1}
+.say.lt{background:#e3ecff}
+.say.lg{width:clamp(76px,15vh,120px);height:clamp(76px,15vh,120px);font-size:clamp(38px,8vh,62px)}
+.say:active{transform:scale(.93)}
+.word{display:flex;justify-content:center;gap:5px}
+.sl{min-width:min(54px,15vw);height:clamp(48px,9vh,66px);padding:0 6px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,6.6vh,50px);font-weight:800;line-height:1;background:var(--bg);border:3px solid transparent}
+.sl.v{background:#ffe8ee}
+.sl.blank{border:3px dashed var(--pri);background:#fff}
+.sl.next{animation:blink 1s infinite}
+.sl.in{border-color:var(--ok);background:#e3f7ee}
+.sl.chg{border-color:var(--pri);border-style:dashed;background:#e3ecff}
+button.sl[aria-pressed=true]{border-color:var(--pri)}
+.trail{font-size:15px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;min-height:20px;margin-top:6px}
+@keyframes blink{50%{border-color:#b9cdf7}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes glow{50%{box-shadow:0 0 0 7px #ffb020}}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}}
+.pop{animation:pop .3s}
+
+/* learn */
+#s-learn{gap:7px}
+#s-learn .row button{min-height:44px}
+#lCard .sl{height:clamp(52px,10vh,76px)}
+.nav{display:flex;gap:8px;flex:none}
+.nav button{height:48px;border-radius:24px;border:2px solid var(--line);background:var(--card);font-size:18px;font-weight:800;flex:1}
+.nav .pri{flex:2;background:var(--pri);border-color:var(--pri);color:#fff}
+.fr{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.fr h2{font-size:16px;margin:0 0 6px;text-align:center;font-weight:800;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.chips button{min-height:44px;min-width:62px;padding:0 10px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:22px;font-weight:800;line-height:1}
+.chips b{color:var(--pri)}
+
+/* game */
+.qtop{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex:none}
+.qtop .row{flex:1;gap:5px}
+.qtop .row button{min-height:44px;font-size:14px;border-radius:22px;white-space:nowrap}
+.qn{font-size:16px;font-weight:800;min-width:46px;text-align:right}
+.prog{display:flex;gap:2px;margin-bottom:7px;flex:none}
+.prog i{flex:1;height:8px;border-radius:4px;background:#c9d6ef}
+.prog i.ok{background:#1fb37a}.prog i.miss{background:#f3b23c}.prog i.cur{background:var(--pri)}
+.play{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0}
+.msg{min-height:24px;font-size:17px;font-weight:800;text-align:center;line-height:1.2;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+.opt{background:#fff3c4;border:3px solid #f2cf55;color:#5a4300;box-shadow:0 4px 0 #e2b93a;border-radius:18px;font-weight:800;line-height:1}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #e2b93a}
+.opt.no{animation:shake .4s;background:#ffd9dc;border-color:var(--bad)}
+.opt.good{background:#bff0d8;border-color:#1fb37a;color:#0d4d34;box-shadow:0 4px 0 #1fb37a}
+.opt.hint{animation:glow .8s infinite}
+.opt.used{visibility:hidden}
+.opt.L{min-width:clamp(56px,17vw,78px);height:clamp(56px,10.5vh,78px);padding:0 8px;font-size:clamp(30px,5.6vh,42px)}
+.opts.five{gap:7px;flex-wrap:nowrap}.opts.five .opt.L{min-width:0;flex:1;max-width:82px;padding:0}
+.opt.W{width:calc(50% - 5px);height:clamp(60px,12vh,96px);font-size:clamp(30px,5.6vh,44px)}
+.opt.P{width:calc(50% - 5px);height:clamp(80px,17vh,140px);font-size:clamp(54px,11vh,92px)}
+.opts.three .opt.W{width:min(100%,300px);height:clamp(54px,10vh,78px)}
+.foot{display:flex;flex:none}
+.foot button{flex:1;min-height:48px;border-radius:24px;background:var(--card);border:2px solid var(--line);font-size:17px;font-weight:800}
+
+/* result */
+#s-done{justify-content:center}
+.done{text-align:center;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 14px}
+.st{font-size:46px;line-height:1.15}
+.score{font-size:40px;font-weight:800;color:var(--pri);line-height:1.1}
+.done p{margin:2px 0 10px;color:var(--muted);font-weight:700}
+.done .chips{margin-bottom:14px}
+.done .big{margin-top:10px}
+.party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.party b{position:absolute;top:-40px;font-size:26px;animation:fall 1.5s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(260deg)}}
+@media (max-height:600px){.picrow{margin:2px 0 4px}#s-learn{gap:5px}.chips{gap:5px}.fr h2{margin-bottom:3px}.wc{padding:3px 6px 6px}.opt.P{height:80px}.play{padding:3px 0}.msg{margin-bottom:4px;min-height:22px}.opts{gap:8px}.opts.three .opt.W{height:52px}.sub{margin-bottom:5px;font-size:14px}.lead{display:none}.box{padding:3px 8px 7px}.row button{min-height:44px}.note{margin-top:3px}.grid{gap:7px}.card .tx{font-size:17px}.big{min-height:50px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.party{display:none}.opt.hint{box-shadow:0 0 0 7px #ffb020}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="topnav">
+    <a class="ibtn ico" id="back" href="https://dearkids.github.io/language.html" aria-label="Back"><span class="em">⬅️</span></a>
+    <a class="ibtn ico" id="home" href="https://dearkids.github.io/" aria-label="Home"><span class="em">🏠</span></a>
+    <span class="sp"></span>
+    <a class="ibtn dk" href="https://dearkids.github.io/" aria-label="Dear Kids"><span class="em">🌈</span><span class="tx">Dear Kids</span></a>
+    <button class="ibtn ico" id="snd" aria-label="Sound on or off"><span class="em">🔊</span></button>
+  </nav>
+
+  <section id="s-home">
+    <div class="lead" aria-hidden="true">c<span class="v">a</span>t c<span class="v">u</span>t</div>
+    <h1>Middle Vowel</h1>
+    <p class="sub">Change one letter, make a new word!</p>
+    <div class="grid">
+      <button class="card wide t1" data-go="learn"><span class="em">🔤</span><span class="col"><span class="tx">Learn the Words</span><span class="sm">See, hear and change a letter</span></span></button>
+      <button class="card t2" data-go="vowel"><span class="stars"></span><span class="em">🎯</span><span class="tx">Middle Vowel</span><span class="sm">c _ t</span></button>
+      <button class="card t3" data-go="listen"><span class="stars"></span><span class="em">👂</span><span class="tx">Listen</span><span class="sm">Tap the word</span></button>
+      <button class="card t4" data-go="read"><span class="stars"></span><span class="em">👀</span><span class="tx">Read it</span><span class="sm">Tap the picture</span></button>
+      <button class="card t5" data-go="change"><span class="stars"></span><span class="em">🔁</span><span class="tx">Change it</span><span class="sm">cat ➜ hat ➜ hot</span></button>
+      <button class="card t6" data-go="spell"><span class="stars"></span><span class="em">🧩</span><span class="tx">Spell it</span><span class="sm">Missing letters</span></button>
+      <button class="card t7" data-go="mix"><span class="stars"></span><span class="em">🎲</span><span class="tx">Mix Quiz</span><span class="sm">All together</span></button>
+    </div>
+  </section>
+
+  <section id="s-setup" class="hidden">
+    <h1 id="suT"></h1>
+    <div class="box"><p class="lab">Which words?</p><div class="row" id="suKind" style="--c:4"></div></div>
+    <div class="box" id="suGB"><p class="lab">Which vowel?</p><div class="row" id="suGrp"></div></div>
+    <div class="box"><p class="lab">Level</p><div class="row" id="suLv"></div><p class="note" id="suNote"></p></div>
+    <div class="box"><p class="lab">How many questions?</p><div class="row" id="suCnt"></div></div>
+    <div><button class="big" id="start">Start ▶</button><p class="note" id="suBest"></p></div>
+  </section>
+
+  <section id="s-learn" class="hidden">
+    <div class="row" id="lKind"></div>
+    <div class="row" id="lGrp"></div>
+    <div class="wc" id="lCard"></div>
+    <div class="nav"><button id="lPrev" aria-label="Previous word">◀</button><button class="pri" id="lAll"></button><button id="lNext" aria-label="Next word">▶</button></div>
+    <div class="fr" id="lFr"></div>
+  </section>
+
+  <section id="s-quiz" class="hidden">
+    <div class="qtop"><div class="row" id="qLv"></div><span class="qn" id="qN"></span></div>
+    <div class="prog" id="prog"></div>
+    <div class="wc" id="qCard"></div>
+    <div class="play"><div class="msg" id="msg" aria-live="polite"></div><div class="opts" id="opts"></div></div>
+    <div class="foot"><button id="hint">💡 Hint</button></div>
+  </section>
+
+  <section id="s-done" class="hidden">
+    <div class="done">
+      <div class="st" id="dS"></div><div class="score" id="dN"></div><p id="dB"></p>
+      <div id="dM"><p>Tap to hear them again</p><div class="chips" id="dL"></div></div>
+      <button class="big" id="dP">💪 Practise these</button>
+      <button class="big pri" id="dA">🔁 Play again</button>
+      <button class="big alt" id="dH">Menu</button>
+    </div>
+  </section>
+</div>
+<div class="party" id="party" aria-hidden="true"></div>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
